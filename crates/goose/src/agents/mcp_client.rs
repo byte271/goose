@@ -718,7 +718,7 @@ impl McpClient {
                         transport,
                         ClientLifecycleMode::Auto {
                             preferred_versions: vec![ProtocolVersion::V_2026_07_28],
-                            legacy_version: Some(ProtocolVersion::LATEST),
+                            legacy_version: Some(ProtocolVersion::V_2025_11_25),
                         },
                     )
                     .await?
@@ -1355,13 +1355,7 @@ mod tests {
             available_tools: vec![],
         };
         extension_manager
-            .add_client(
-                "dynamic".to_string(),
-                config,
-                tools_client.clone(),
-                None,
-                None,
-            )
+            .add_client("dynamic".to_string(), config, tools_client.clone(), None)
             .await;
 
         let goose_client = GooseClient::new(
